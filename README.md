@@ -1,5 +1,7 @@
 # Astra — Night Harbor
 
+[![North Quay at night with rain, illuminated cranes, and a cargo ship reflected in the harbor](docs/north-quay.jpg)](https://mrjpierce.github.io/astra-6.3-tech-demo/)
+
 A real-time WebGL 2 scene of a working container terminal in the rain. The scene opens on North Quay. Drag to follow the lamps down the pier or switch to Waterline for a closer look at the ship.
 
 ## Run locally
