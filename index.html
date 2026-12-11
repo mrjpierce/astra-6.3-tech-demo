@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081118">
+  <meta name="description" content="Explore a stormy night at Port Astra, a fully procedural, real-time WebGL harbor.">
+  <link rel="icon" href="./astra.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <title>Astra — Night Harbor</title>
+</head>
+<body>
+  <main>
+    <canvas id="scene" aria-label="Night at Port Astra. Rain falls over the wet quay as lights sway above the shipping lanes." tabindex="0"></canvas>
+    <div id="transition"></div>
+    <div id="interface">
+      <header>
+        <div class="brand" aria-label="Astra">
+          <img src="./astra.svg" width="36" height="32" alt="">
+          <span>ASTRA</span>
+        </div>
+        <nav aria-label="Scene controls">
+          <button id="sound" title="Enable sound (M)" aria-label="Enable sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7m2.7-10a9 9 0 0 1 0 13"/></svg>
+          </button>
+          <button id="pause" title="Pause (Space)" aria-label="Pause" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><g class="off" fill="currentColor" stroke="none"><rect x="6.5" y="5" width="3.4" height="14" rx="1"/><rect x="14.1" y="5" width="3.4" height="14" rx="1"/></g><path class="on" fill="currentColor" d="m7 4.7 12 7.3-12 7.3Z"/></svg>
+          </button>
+          <button id="tune" title="Scene settings" aria-label="Scene settings" aria-controls="settings" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>
+          </button>
+          <button id="full" title="Full screen (F)" aria-label="Full screen" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="on" d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></svg>
+          </button>
+        </nav>
+      </header>
+      <aside id="settings" hidden aria-label="Scene settings">
+        <div class="row"><h2>Scene settings</h2><button id="reset">Reset</button></div>
+        <label for="rain">Rain <output id="rainValue" for="rain"></output></label>
+        <input type="range" id="rain" min="0" max="160" value="100">
+        <label for="wind">Wind <output id="windValue" for="wind"></output></label>
+        <input type="range" id="wind" min="0" max="160" value="100">
+        <label for="exposure">Exposure <output id="exposureValue" for="exposure"></output></label>
+        <input type="range" id="exposure" min="40" max="180" value="100">
+        <div class="row quality"><label for="quality">Quality</label>
+          <select id="quality"><option value="auto">Auto</option><option value="low">Performance</option><option value="high">High</option></select>
+        </div>
+        <div class="row meta"><span id="fps" aria-live="off"></span><button id="hide">Hide controls</button></div>
+      </aside>
+      <footer>
+        <section class="chooser" aria-label="Camera views">
+          <div class="location" aria-live="polite">
+            <div class="counter"><span id="number">CAM 01</span><span>/</span>04</div>
+            <h1 id="view">North Quay</h1>
+          </div>
+          <div class="arrows">
+            <button id="previous" title="Previous camera (←)" aria-label="Previous camera"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+            <button id="next" title="Next camera (→)" aria-label="Next camera"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+          </div>
+        </section>
+        <div class="hint">
+          <svg viewBox="0 0 20 26"><rect x="3" y="2" width="14" height="22" rx="7"/><path d="M10 7v4"/></svg>
+          <span>Drag to look</span><i></i><span class="desktop">Scroll to zoom</span><span class="touch">Pinch to zoom</span>
+        </div>
+      </footer>
+    </div>
+    <div id="status" role="status">Building harbor</div>
+    <noscript>Enable JavaScript to explore the harbor.</noscript>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
